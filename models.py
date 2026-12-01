@@ -17,6 +17,12 @@ def critical(chance,atk):#function that make dmg Critical
     else:return atk
 def recovermana_from_basic(mana,maxmana,amount):# function that recovers mana from basic attack
     return min(mana+amount,maxmana)
+def computer_turn(actor,target,skill_cost):# function for your opponent if they selected to be computer(actor is for opponent class)
+    action_available=[actor.basic_attack]#list of available action, and basic always can be used by computer
+    if actor._mana>=skill_cost:#the computer can use its skill when it has enough mana
+        action_available.append(actor.skill)
+    random.choice(action_available)(target)#this function choose random option ,basic or skill and execute them to the target
+
 class combatant(ABC):# the real blank model that can be uses by anyone like character ,boss or miniboss and such else
     def __init__(self,hp,atk,mana,defense,speed):
         self._hp=hp

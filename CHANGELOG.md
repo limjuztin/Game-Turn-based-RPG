@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Ditambahkan
+- Menambahkan fungsi `computer_turn` untuk memilih basic attack atau skill secara acak; skill hanya tersedia jika mana mencukupi.
+
 ## [v0.2.0] - 2026-11-26
 
 Pembaruan prototipe sistem karakter dan pertarungan.
