@@ -4,6 +4,8 @@
 
 ### Ditambahkan
 - Menambahkan fungsi `computer_turn` untuk memilih basic attack atau skill secara acak; skill hanya tersedia jika mana mencukupi.
+- Menambahkan class `inventory` untuk menambahkan item dan menggunakannya pada target melalui class `items` dan efek terkait.
+- Item dikeluarkan dari inventory setelah efek berhasil diterapkan.
 
 ## [v0.2.0] - 2026-11-26
 

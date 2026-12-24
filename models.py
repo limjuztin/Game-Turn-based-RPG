@@ -265,16 +265,24 @@ class boss(combatant):# it is a strong fire dragon you know? the classical movie
         dmg=critical(2,base_dmg)
         print("Dmg Given:",dmg)
         target.take_dmg(dmg)
-#not implemented yet 
+
 class inventory:
     def __init__(self):
         self.items=[]
     def input_item(self,data):
-        pass
-    def use_item(self):
-        pass
-
-class barang():
+        if not isinstance(data,items):
+            raise TypeError("data inputed must be an items")
+        self.items.append(data)
+    def use_item(self,itemname,target):
+        if not self.items:#check if the inventory empty before using it
+            raise ValueError("inventory is empty")
+        for index, item in enumerate(self.items):
+            if itemname == item.itemname:
+                item.use(target)
+                self.items.pop(index)
+                return
+        raise ValueError("Items not found")
+class items():
     def __init__(self,name,effect):
         self.itemname=name
         self.effect=effect
